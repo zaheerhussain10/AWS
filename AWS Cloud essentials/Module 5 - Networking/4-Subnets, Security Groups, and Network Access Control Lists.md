@@ -124,33 +124,63 @@ Consider the same example of sending a request out from an Amazon EC2 instance t
 
 
 
++------------------+----------------------------------------------+----------------------------------------------+
 
+| Feature          | Security Groups (SG)                         | Network ACLs (NACL)                          |
 
-| Feature | Security Groups (SG) | Network ACLs (NACL) |
++------------------+----------------------------------------------+----------------------------------------------+
 
-|----------|---------------------|---------------------|
+| Scope            | Instance level                               | Subnet level                                 |
 
-| Scope | Instance level (attached to EC2 instances) | Subnet level (associated with subnets) |
+|                  | (attached to EC2 instances)                  | (associated with subnets)                    |
 
-| State | Stateful (remembers connection state) | Stateless (does not remember connection state) |
++------------------+----------------------------------------------+----------------------------------------------+
 
-| Rule Types | Only Allow rules | Both Allow and Deny rules |
+| State            | Stateful                                     | Stateless                                    |
 
-| Return Traffic | Automatically allowed if the original request is allowed | Must be explicitly allowed in both inbound and outbound directions |
+|                  | (remembers connection state)                 | (does not remember connection state)         |
 
-| Applied To | EC2 instances and network interfaces (ENIs) | Entire subnets |
++------------------+----------------------------------------------+----------------------------------------------+
 
-| Evaluation Order | All rules are evaluated together | Rules are evaluated in numerical order (lowest number first) |
+| Rule Types       | Allow rules only                             | Allow and Deny rules                         |
 
-| Default Behavior | Denies all inbound traffic and allows all outbound traffic by default | Default NACL allows all traffic; custom NACL denies all until rules are added |
++------------------+----------------------------------------------+----------------------------------------------+
 
-| Use Case | Fine-grained control of traffic for individual EC2 instances | Broad control of traffic entering and leaving subnets |
+| Return Traffic   | Automatically allowed if the original        | Must be explicitly allowed in both           |
 
-| Example | Allow SSH (port 22) only to a specific EC2 instance | Block a specific IP range from accessing the entire subnet |
+|                  | request is allowed                           | inbound and outbound directions              |
 
-| Security Layer | First line of defense for an instance | Additional network-level security for a subnet |
++------------------+----------------------------------------------+----------------------------------------------+
 
+| Applied To       | EC2 instances and ENIs                       | Entire subnets                               |
 
++------------------+----------------------------------------------+----------------------------------------------+
 
+| Evaluation Order | All rules are evaluated together             | Rules are evaluated in numerical order       |
 
+|                  | (no rule numbers)                            | (lowest number first)                        |
+
++------------------+----------------------------------------------+----------------------------------------------+
+
+| Default Behavior | Deny all inbound traffic                     | Default NACL allows all traffic              |
+
+|                  | Allow all outbound traffic                   | Custom NACL denies all until rules added     |
+
++------------------+----------------------------------------------+----------------------------------------------+
+
+| Use Case         | Fine-grained control for individual          | Broad network-level control for              |
+
+|                  | EC2 instances                                | an entire subnet                             |
+
++------------------+----------------------------------------------+----------------------------------------------+
+
+| Example          | Allow SSH (Port 22) to a specific            | Block a specific IP range from               |
+
+|                  | EC2 instance                                 | accessing the entire subnet                  |
+
++------------------+----------------------------------------------+----------------------------------------------+
+
+| Security Layer   | Instance-level firewall                      | Subnet-level firewall                        |
+
++------------------+----------------------------------------------+----------------------------------------------+
 
